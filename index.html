@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DealFuse — Smart Shopping</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#15171a;--muted:#68707a;--line:#e2e5e9;--gold:#e7b936;--green:#16834a;--soft:#eef8f2;--dark:#101722}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.app{max-width:1180px;margin:auto;padding-bottom:40px}header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px;display:flex;gap:20px;align-items:center;position:sticky;top:0;z-index:5}.logo{font-weight:950;font-size:25px}.logo span{color:#b18400}.beta{font-size:10px;border:1px solid #ddd;border-radius:7px;padding:3px 6px;color:#777}.search{flex:1;display:flex;border:1px solid #d7dbe0;border-radius:14px;background:#f8f9fa;padding:5px}.search input{flex:1;border:0;background:none;outline:0;padding:10px;font-size:16px}.search button,.primary{border:0;background:var(--dark);color:#fff;border-radius:11px;padding:11px 17px;font-weight:900}.list{border:1px solid #ddd;background:#fff;border-radius:12px;padding:11px 14px;font-weight:800}
+main{padding:20px}.hero{background:var(--dark);color:white;border-radius:20px;padding:25px}.hero h1{margin:0;font-size:34px;letter-spacing:-1px}.hero p{color:#b9c2cd}.inputrow{display:flex;gap:8px;margin-top:18px}.inputrow input{flex:1;border:0;border-radius:12px;padding:15px;font-size:16px}.inputrow button{background:var(--gold);color:#171717;border:0;border-radius:12px;padding:0 18px;font-weight:950}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{background:#273343;color:#e9edf2;border-radius:999px;padding:7px 10px;font-size:12px}.goal{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.goal button{border:1px solid #4a5667;background:#172131;color:#fff;border-radius:10px;padding:9px 12px}.goal button.active{background:#fff;color:#111}
+h2{font-size:22px;margin:24px 0 8px}.muted{color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{display:block;font-size:25px;margin-top:4px;color:var(--green)}
+.storegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.store{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}.best{border:2px solid var(--green);padding:14px}.store h3{margin:0}.final{font-size:25px;font-weight:950;margin-top:12px}.save{color:var(--green);font-weight:850}.offers{color:var(--muted);font-size:12px;margin-top:5px}.store button{width:100%;margin-top:12px;border:0;border-radius:9px;padding:10px;font-weight:850;background:#edf0f3}.best button{background:var(--green);color:#fff}
+.columns{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.line{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:9px}.line:last-child{border:0}.amt{margin-left:auto;color:var(--green);font-weight:900}.valid{background:var(--soft);border:1px solid #cde8d8;color:var(--green);border-radius:10px;padding:10px;margin-top:10px;font-weight:800}.coupon{padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}.type{font-size:10px;font-weight:900;background:#edf0f3;padding:5px;border-radius:5px}.coupon small{display:block;color:var(--muted)}.coupon .add{margin-left:auto;border:1px solid #c6ccd3;background:white;border-radius:50%;width:28px;height:28px}.notice{margin-top:12px;background:#fff9e8;border:1px solid #eadcae;padding:11px;border-radius:10px;color:#64572c;font-size:12px}
+.multi{margin-top:14px}.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:8px 0;display:flex;align-items:center;gap:12px}.item input{width:20px;height:20px}.item b{flex:1}.item span{color:var(--muted);font-size:13px}
+@media(max-width:850px){header{flex-wrap:wrap}.search{flex-basis:100%;order:3}.summary{grid-template-columns:repeat(2,1fr)}.storegrid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.hero h1{font-size:28px}.app main{padding:12px}.list{margin-left:auto}}
+
+<style>
+.toplinks{display:flex;gap:6px;flex-wrap:wrap}.toplinks button{border:1px solid #ddd;background:#fff;border-radius:10px;padding:9px 10px;font-weight:750;font-size:12px}
+.info-page{background:#fff;border:1px solid #e2e5e9;border-radius:18px;padding:22px;margin-top:18px}
+.info-page h1{margin-top:0}.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.info-card{background:#f7f8fa;border:1px solid #e2e5e9;border-radius:14px;padding:15px}
+.pricing{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.plan{border:1px solid #ddd;border-radius:16px;padding:18px}.plan.vip{border:2px solid #d3a51f;background:#fffaf0}.plan h3{margin:0}.plan .price{font-size:30px;font-weight:950;margin:10px 0}.plan ul{padding-left:20px;color:#59616b}.cta{border:0;border-radius:11px;background:#111;color:white;padding:12px 16px;font-weight:900}.gold{background:#e7b936;color:#111}.chatbox{background:#f7f8fa;border:1px solid #e2e5e9;border-radius:15px;padding:15px}.messages{min-height:150px;max-height:260px;overflow:auto;margin-bottom:10px}.msg{padding:10px 12px;border-radius:12px;margin:7px 0;max-width:85%}.ai{background:#e8f4ff}.user{background:#111;color:white;margin-left:auto}.chatrow{display:flex;gap:7px}.chatrow input{flex:1;border:1px solid #d5d9de;border-radius:11px;padding:12px;font-size:16px}.video-box{background:#111722;color:white;border-radius:16px;padding:20px;text-align:center}.video-screen{height:210px;border-radius:12px;background:linear-gradient(135deg,#121d2b,#243550);display:grid;place-items:center;margin-bottom:14px}.play{width:64px;height:64px;border-radius:50%;border:0;background:#e7b936;font-size:25px}.video-step{font-weight:850}.legal-note{font-size:12px;color:#6a5c2f;background:#fff9e8;border:1px solid #eadcae;border-radius:11px;padding:11px;margin-top:12px}
+@media(max-width:850px){.toplinks{order:4;width:100%;overflow:auto;flex-wrap:nowrap}.toplinks button{white-space:nowrap}.info-grid,.pricing{grid-template-columns:1fr}}
+
+<style>
+.helpchat{border:1px solid #e2e5e9;background:#fff;border-radius:16px;padding:15px;margin-top:14px}.quickq{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.quickq button{border:1px solid #d8dce1;background:#f7f8fa;border-radius:999px;padding:9px 11px;font-weight:700}.chatmsgs{height:260px;overflow:auto;border:1px solid #e1e4e8;border-radius:12px;padding:10px;background:#fafbfc}.bubble{max-width:85%;padding:10px 12px;border-radius:12px;margin:7px 0;font-size:14px}.bot{background:#eef2f6}.me{background:#111;color:#fff;margin-left:auto}.chatinput{display:flex;gap:7px;margin-top:9px}.chatinput input{flex:1;min-width:0;border:1px solid #d5d9de;border-radius:11px;padding:12px;font-size:16px}.chatinput button{border:0;border-radius:11px;background:#111;color:#fff;padding:0 15px;font-weight:900}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{background:#f7f8fa;border:1px solid #e2e5e9;border-radius:14px;padding:14px}.feature h3{margin:0 0 5px}.roadmap{margin-top:15px}.roadmap li{margin:9px 0;color:#4f5863}.membershipprice{font-size:30px;font-weight:950;color:#16834a}
+@media(max-width:850px){.featuregrid{grid-template-columns:1fr}}
+</style>
+</style>
+</style>
+</head>
+<body><div class="app">
+<header><div><div class="logo">Deal<span>Fuse</span></div><span class="beta">BETA</span></div><div class="search"><input id="q" value="laundry detergent, paper towels, toilet paper" placeholder="What are you shopping for?"><button onclick="build()">Find My Deals</button></div><div class="toplinks"><button type="button" onclick="showHelpChat()">💬 Help Chat</button><button type="button" onclick="showAbout()">About</button><button type="button" onclick="showHow()">How It Works</button><button type="button" onclick="showMembership()">Membership</button></div><button class="list">🛒 My List 3</button></header>
+<main id="main"></main></div>
+<script>
+const stores=[
+["CVS","$21.47","$31.52","59%","9 compatible offers",true],
+["Walgreens","$23.18","$29.81","56%","8 compatible offers"],
+["Target","$24.63","$28.36","53%","7 compatible offers"],
+["Walmart","$26.44","$26.55","50%","6 compatible offers"],
+["Kroger","$27.12","$25.87","49%","6 compatible offers"]];
+const items=[["Tide PODS 42 ct","$19.99","CVS"],["Bounty Paper Towels 6 ct","$14.99","Target"],["Charmin Ultra Soft 6 ct","$11.99","Walgreens"]];
+function build(){render()}
+
+function shell(title,subtitle,body){
+ main.innerHTML=`<div class="info-page"><button class="list" onclick="render()">← Back to DealFinder</button><h1>${title}</h1><p class="muted">${subtitle}</p>${body}</div>`;
+}
+function showAbout(){
+ shell("About DealFuse","A smarter way to compare legitimate savings.",`
+ <div class="info-grid">
+  <div class="info-card"><h3>🔎 Find</h3><p class="muted">Search for one product or an entire shopping list.</p></div>
+  <div class="info-card"><h3>🧩 Fuse</h3><p class="muted">Compare sales, store offers, manufacturer coupons, rewards and permitted cashback opportunities.</p></div>
+  <div class="info-card"><h3>💰 Decide</h3><p class="muted">See store-by-store final prices and the strongest compatible combination before you shop.</p></div>
+ </div>
+ <h2>What makes DealFuse better</h2>
+<div class="featuregrid">
+<div class="feature"><h3>🏆 Best Deal Score</h3><p class="muted">Rank stores by final price, savings percentage and number of compatible offers.</p></div>
+<div class="feature"><h3>🧾 Proof Behind Every Saving</h3><p class="muted">Show the offer source, expiration, restrictions and why a stack qualifies.</p></div>
+<div class="feature"><h3>🛒 Smart Shopping List</h3><p class="muted">Compare an entire basket instead of forcing shoppers to research products one at a time.</p></div>
+<div class="feature"><h3>🔔 Deal Alerts</h3><p class="muted">Notify members when a saved item reaches a target price or a new qualifying offer appears.</p></div>
+<div class="feature"><h3>📍 Store Trip Planning</h3><p class="muted">Show whether one store or a multi-store trip produces the best total savings.</p></div>
+<div class="feature"><h3>🛡️ Trust Layer</h3><p class="muted">Never label an offer “verified” without current source data and applicable terms.</p></div>
+</div>
+<h2>Our promise</h2><p>DealFuse is designed to make couponing easier—not to promise discounts that cannot be used. Live offers must be verified for expiration dates, eligibility, quantity limits and stacking rules before DealFuse labels a combination as compatible.</p>
+ <div class="legal-note">DealFuse is an independent savings tool. Retailer, manufacturer, coupon publisher and cashback names remain the property of their respective owners. Access to third-party offers depends on authorized integrations, affiliate relationships, permitted links or other lawful data access.</div>`);
+}
+function showHow(){
+ shell("How DealFuse Works","From your shopping list to your best legitimate savings.",`
+ <div class="info-grid">
+  <div class="info-card"><h3>1. Tell us what you need</h3><p class="muted">Type “diapers, wipes and detergent” or search for a single item.</p></div>
+  <div class="info-card"><h3>2. Compare stores</h3><p class="muted">DealFuse organizes available prices and offers by retailer.</p></div>
+  <div class="info-card"><h3>3. Check compatibility</h3><p class="muted">The engine checks whether offers can be combined under their current terms.</p></div>
+ </div>
+ <div class="video-box"><div class="video-screen"><button class="play" type="button" onclick="playDemoVideo()">▶</button></div><div class="video-step" id="videoStep">30-second walkthrough · Tap play</div><p class="muted" style="color:#b9c2cd">Demo walkthrough of the DealFuse experience. Live coupon availability will depend on authorized data sources.</p></div>
+ <div class="legal-note">We will not describe a coupon as “guaranteed,” “secret,” or “early” unless DealFuse has lawful, verifiable access to that offer and its release terms.</div>`);
+}
+function playDemoVideo(){
+ const steps=["1/5 · Enter what you need","2/5 · DealFuse compares participating stores","3/5 · Offers are grouped by type","4/5 · Compatible savings are combined","5/5 · Choose the store and shopping plan"];
+ let i=0, el=document.getElementById("videoStep"); el.textContent=steps[i];
+ const t=setInterval(()=>{i++;if(i>=steps.length){clearInterval(t);el.textContent="✓ Walkthrough complete";return}el.textContent=steps[i]},2200);
+}
+
+function showHelpChat(){
+ shell("DealFuse Help Chat","Instant answers to common couponing questions — no AI required.",`
+ <div class="helpchat">
+  <div class="chatmsgs" id="chatMsgs"><div class="bubble bot"><b>DealFuse Help</b><br>Hi! I can help you understand DealFuse, coupons, stacking, membership and shopping lists.</div></div>
+  <div class="quickq">
+   <button type="button" onclick="quickHelp('How does DealFuse work?')">How does it work?</button>
+   <button type="button" onclick="quickHelp('What does stackable mean?')">What is stackable?</button>
+   <button type="button" onclick="quickHelp('How do I get coupons emailed?')">Email coupons</button>
+   <button type="button" onclick="quickHelp('How much is membership?')">Membership price</button>
+   <button type="button" onclick="quickHelp('Why can’t coupons be combined?')">Why can't I combine?</button>
+  </div>
+  <form class="chatinput" onsubmit="helpAsk(event)"><input id="helpInput" placeholder="Type your question…"><button type="submit">Send</button></form>
+ </div>
+ <div class="legal-note">This help chatbot uses a fixed knowledge base in the prototype. It does not provide personalized legal, retailer-policy or guaranteed coupon advice.</div>`);
+}
+function quickHelp(q){const i=document.getElementById("helpInput");if(i){i.value=q;i.focus();}}
+function helpAsk(e){
+ e.preventDefault();const i=document.getElementById("helpInput"),q=(i.value||"").trim();if(!q)return;
+ const box=document.getElementById("chatMsgs"),safe=q.replace(/[<>]/g,"");
+ box.innerHTML+=`<div class="bubble me">${safe}</div>`;
+ const l=q.toLowerCase();let a="I can help with DealFuse basics, coupon types, stacking, email delivery and membership. Try a suggested question.";
+ if(l.includes("how does")||l.includes("work"))a="Search for an item or shopping list, compare participating stores, review available offers, and choose the strongest compatible savings combination.";
+ else if(l.includes("stackable")||l.includes("combine"))a="“Stackable” means the applicable offer terms allow the offers to be used together. DealFuse should verify each current offer's terms before marking a combination compatible.";
+ else if(l.includes("email"))a="Create a DealFuse account and opt in to receive selected coupons and deal alerts by email. Production email will include unsubscribe controls.";
+ else if(l.includes("membership")||l.includes("price")||l.includes("$5.99"))a="DealFuse Member is $5.99 per month in the current plan. The tester does not process payments.";
+ else if(l.includes("why")&&l.includes("coupon"))a="Coupons may not combine because of quantity limits, qualifying-item rules, minimum spends, account restrictions, expiration, or terms that prohibit combining offers.";
+ else if(l.includes("cancel"))a="Production membership will include a clear cancellation option and renewal terms. This prototype does not process subscriptions.";
+ box.innerHTML+=`<div class="bubble bot"><b>DealFuse Help</b><br>${a}</div>`;i.value="";box.scrollTop=box.scrollHeight;
+}
+function showMembership(){
+ shell("DealFuse Membership","Choose the plan that matches how much you coupon.",`
+ <div class="pricing" style="grid-template-columns:1fr;max-width:560px">
+  <div class="plan"><span class="pill">DEALFUSE</span><h3>Member</h3><div class="price">$5.99<span style="font-size:14px;font-weight:700"> / month</span></div><ul><li>Advanced deal search</li><li>Personalized shopping lists</li><li>Coupon email delivery after signup</li><li>Store comparison and stack analysis</li><li>Member-only savings tools</li></ul><button class="cta" type="button" onclick="signup('Member')">Choose $5.99</button></div>
+  </div>
+ <div class="legal-note"><b>Important:</b> “” does not mean DealFuse can obtain or reveal unreleased coupons. It means early access only to offers that DealFuse is legally authorized to receive or publish before general release, such as a retailer/manufacturer partner feed. If no authorized early-release offer exists, no early-access claim will be made.</div>
+ <p class="muted">Subscriptions should clearly show the price, billing frequency and cancellation method before checkout. Automatic renewal and cancellation terms will be presented clearly at signup.</p>`);
+}
+function signup(plan){
+ shell("Create your DealFuse account","Email delivery requires an account.",`
+ <div class="info-card"><h3>${plan}</h3><p class="muted">Demo signup form — no payment is processed in this tester.</p>
+ <form onsubmit="demoSignup(event)"><label>Email address<br><input id="email" type="email" required placeholder="you@example.com" style="width:100%;padding:12px;border:1px solid #d5d9de;border-radius:10px;margin-top:6px"></label><label style="display:block;margin-top:12px"><input type="checkbox" required> I agree to receive DealFuse coupon/deal emails.</label><button class="cta" style="margin-top:14px" type="submit">Create Demo Account</button></form></div>
+ <div class="legal-note">Production email delivery will require a compliant email system, unsubscribe controls and a clear privacy policy. The tester does not send email.</div>`);
+}
+function demoSignup(e){e.preventDefault();alert("Demo account created. Production checkout and email delivery will be connected later.");}
+function render(){
+main.innerHTML=`<section class="hero"><h1>Build your best shopping trip.</h1><p>Search one item or tell DealFuse everything you need. We'll compare stores and show the strongest coupon stacks in one place.</p>
+<div class="inputrow"><input id="bigq" value="laundry detergent, paper towels, toilet paper"><button onclick="renderResults()">Compare Everything →</button></div>
+<div class="chips"><span class="chip">✓ CVS</span><span class="chip">✓ Walgreens</span><span class="chip">✓ Target</span><span class="chip">✓ Walmart</span><span class="chip">✓ Kroger</span><span class="chip">+ more</span></div>
+<div class="goal"><button class="active">💰 Lowest total</button><button>🏪 Best store</button><button>🎟 Most stackable</button><button>📍 Nearby</button></div></section>
+<div class="multi"><h2>Your shopping list</h2>${items.map((x,i)=>`<div class="item"><input type="checkbox" checked><b>${x[0]}</b><span>Need 1 · Best currently: ${x[2]}</span></div>`).join("")}</div>
+<h2>Today's trip recommendation</h2><p class="muted">DealFuse found the strongest combined basket at CVS for this demo.</p>
+<div class="summary"><div class="stat">FINAL TRIP<b>$21.47</b><span class="muted">after compatible offers</span></div><div class="stat">TOTAL SAVINGS<b>$31.52</b><span class="muted">59% off</span></div><div class="stat">STACKABLE<b>9</b><span class="muted">compatible offers</span></div><div class="stat">BEST STORE<b>CVS</b><span class="muted">for this basket</span></div></div>
+<h2>Compare Stores</h2><div class="storegrid">${stores.map(s=>`<div class="store ${s[5]?'best':''}">${s[5]?'<div class="save">🏆 BEST BASKET</div>':''}<h3>${s[0]}</h3><div class="final">${s[1]}</div><div class="save">Save ${s[2]} · ${s[3]}</div><div class="offers">${s[4]}</div><button onclick="showStack('${s[0]}')">See Full Stack</button></div>`).join("")}</div>
+<div class="columns" style="margin-top:14px"><div class="panel"><div class="row"><h3>🏆 Best Stack — CVS</h3><span class="save">9 offers</span></div>
+${line("🧺","Tide sale + store coupon","-$7.00")}${line("🧻","Paper towel promotion","-$4.00")}${line("🧻","Toilet paper coupon","-$3.50")}${line("🎟","Manufacturer coupons","-$6.00")}${line("🎁","Store rewards","-$5.00")}${line("💵","Cashback","-$6.02")}
+<div class="row" style="padding-top:14px"><b>FINAL BASKET</b><b style="font-size:28px;color:var(--green)">$21.47</b></div><div class="valid">✓ 9 compatible offers in this demo stack</div></div>
+<div class="panel"><div class="row"><h3>🎟 All Offers Found</h3><span class="save">24 total</span></div>
+<div class="chips" style="margin-bottom:5px"><span class="type">ALL 24</span><span class="type">STORE 8</span><span class="type">MFR 7</span><span class="type">CASHBACK 5</span><span class="type">REWARDS 4</span></div>
+${coupon("STORE","$5 off qualifying laundry purchase","CVS","-$5.00")}${coupon("MFR","$2 off Tide PODS","Manufacturer","-$2.00")}${coupon("STORE","$4 off paper towels","CVS","-$4.00")}${coupon("CASH","Cashback on qualifying basket","Ibotta","-$6.02")}${coupon("REWARD","ExtraCare reward","CVS","-$5.00")}
+<div class="muted" style="text-align:center;padding:10px">Show all 24 offers ↓</div></div></div>
+<div class="notice">Demo data is illustrative. A live DealFuse engine should verify price, expiration, quantity limits, account requirements and retailer/manufacturer stacking rules before labeling an offer or combination valid.</div>`;
+}
+function line(i,n,a){return `<div class="line"><span>${i}</span><span>${n}</span><span class="amt">${a}</span></div>`}
+function coupon(t,n,s,a){return `<div class="coupon"><span class="type">${t}</span><div><b>${n}</b><small>${s}</small></div><span class="amt">${a}</span><button class="add" onclick="this.innerText='✓'">＋</button></div>`}
+function showStack(s){alert(s+" full stack selected. The production version will show exact coupon terms, restrictions and activation links here.")}
+function renderResults(){let v=document.getElementById("bigq").value;render();document.querySelector(".hero h1").innerText="Best deals for your list";document.querySelector(".hero p").innerText="Everything related to “"+v+"” is compared below on one page."}
+render();
+</script></body></html>
